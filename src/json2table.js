@@ -1,3 +1,5 @@
+import language from "./getLanguage";
+
 export const json2table = (obj) => {
 	const table = document.createElement("table");
 	const tr = document.createElement("tr");
@@ -95,7 +97,6 @@ export const json2table = (obj) => {
 			let newTd = td.cloneNode();
 
 			// char + pinyin
-
 			const pinyinDiv = document.createElement("div");
 			pinyinDiv.setAttribute(
 				"class",
@@ -107,7 +108,7 @@ export const json2table = (obj) => {
 			const charDiv = document.createElement("div");
 			charDiv.setAttribute(
 				"class",
-				"whitespace-nowrap text-3xl lg:text-5xl lg:mb-2 lg:inline-block"
+				"whitespace-nowrap text-3xl lg:text-4xl xl:text-5xl lg:mb-2 lg:inline-block"
 			);
 			charDiv.appendChild(charCelDisplay(word.char));
 			newTd.setAttribute("data-sort", word.pinyin);
@@ -117,7 +118,7 @@ export const json2table = (obj) => {
 
 			// eng
 			newTd = td.cloneNode();
-			newTd.textContent = word.eng;
+			newTd.textContent = word[language === "english" ? "eng" : "fre"];
 			newTr.appendChild(newTd);
 
 			// type

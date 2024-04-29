@@ -43,14 +43,13 @@
 
 	td {
 		&:nth-child(2) {
-			@apply lg:text-2xl;
+			@apply text-lg lg:text-2xl;
 		}
 
 		&:nth-child(3) {
-			@apply text-xs;
+			@apply text-xl text-center;
 		}
 
-		&:nth-child(3),
 		&:nth-child(4) {
 			@apply lg:text-2xl text-center;
 		}

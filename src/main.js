@@ -5,6 +5,7 @@ import "./style.scss";
 
 import { vocabulary1 } from "./data/vocabulary-1";
 import { vocabulary2 } from "./data/vocabulary-2";
+import language from "./getLanguage";
 import { json2table } from "./json2table";
 import Tablesort from "tablesort";
 
@@ -120,6 +121,6 @@ window.addEventListener("keydown", (ev) => {
 
 window.chineseExport = () => {
 	return vocabulary.reduce((acc, item, index) => {
-		return acc + item.char + ";" + item.eng + "\n";
+		return `${acc + item.char};${item[language === "english" ? "eng" : "fre"]}\n`;
 	}, "");
 };

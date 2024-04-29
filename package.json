@@ -27,7 +27,7 @@
 	},
 	"dependencies": {
 		"a11y-dialog": "^8.0.4",
-		"hanzi-writer": "^3.4.0",
+		"hanzi-writer": "^3.6.1",
 		"tablesort": "^5.3.0"
 	}
 }
